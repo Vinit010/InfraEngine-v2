@@ -43,8 +43,4 @@ python3 -m http.server 8000
 Then open `http://localhost:8000`. (Opening `index.html` directly by double-click also mostly works, but some browsers restrict `fetch`/relative paths under `file://` — a local server is safer.)
 
 
-1. Pick a stack (e.g. Node/Express + Postgres, or Django, or Supabase for a fast start).
-2. Build the endpoints listed in the `js/data.js` header comment.
-3. Add real auth — at minimum: client signup/login, expert signup/login + admin approval gate, admin login.
-4. Swap `data.js` functions to `fetch()` calls; wire up the forms to actually POST.
-5. Add email notifications (new proposal, match confirmed, etc.) — likely the single highest-value feature once this goes live.
+
