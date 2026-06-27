@@ -42,28 +42,6 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`. (Opening `index.html` directly by double-click also mostly works, but some browsers restrict `fetch`/relative paths under `file://` — a local server is safer.)
 
-## How the mock data works
-
-Everything in `js/data.js` simulates what a real API would return — `getAllQueries()`, `getExpertById()`, etc. The file lists matching future REST endpoints in its header comment. When you build a real backend:
-
-1. Replace the body of each function in `data.js` with a `fetch()` call.
-2. Nothing in the page-level `<script>` blocks needs to change, since they only call these functions, never touch the raw arrays directly.
-
-## What's NOT real yet (by design — front-end only)
-
-- **Forms** (`submit-query.html`, `become-expert.html`, proposal form on `query-detail.html`) show an alert() on submit instead of saving anything.
-- **Admin actions** (Approve / Reject / Assign buttons) show an alert() instead of mutating data.
-- **No authentication** — the admin dashboard is just a regular page right now. Before going live, put it behind a login.
-- **No persistence** — refreshing the page resets everything to the mock data in `data.js`.
-
-## Customizing
-
-- **Add/edit queries or experts**: edit the arrays in `js/data.js`.
-- **Change colors/fonts**: CSS variables at the top of `css/style.css` (`:root { ... }`).
-- **Logo**: `assets/logo.svg`, also duplicated inline in `js/layout.js` (`LOGO_SVG` constant) so the nav doesn't need an extra image request. Keep both in sync if you redesign it.
-- **Replace mock data with your real team/projects**: this is the part you'll want to do first — `js/data.js` has clear placeholder names like "Asha Rao" and fictional companies.
-
-## Next steps toward a real backend
 
 1. Pick a stack (e.g. Node/Express + Postgres, or Django, or Supabase for a fast start).
 2. Build the endpoints listed in the `js/data.js` header comment.
