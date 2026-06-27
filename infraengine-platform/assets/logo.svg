@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- InfraEngine mark: a hexagonal "core" with circuit traces and a gear notch,
+       reading as both a chip/engine and an "i" + "E" silhouette -->
+  <rect x="1" y="1" width="46" height="46" rx="10" fill="#131715" stroke="#2A2E2C" stroke-width="1"/>
+
+  <!-- circuit traces -->
+  <path d="M10 24 H16" stroke="#5FA8A0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 24 H38" stroke="#D97757" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="10" cy="24" r="2" fill="#5FA8A0"/>
+  <circle cx="38" cy="24" r="2" fill="#D97757"/>
+
+  <!-- hex core -->
+  <path d="M24 12 L33 17.5 V28.5 L24 34 L15 28.5 V17.5 Z"
+        fill="none" stroke="#F2F0EA" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- inner engine notch -->
+  <path d="M24 18 L28.5 20.6 V25.8 L24 28.4 L19.5 25.8 V20.6 Z"
+        fill="#D97757"/>
+  <circle cx="24" cy="23.2" r="2.6" fill="#0E1110"/>
+</svg>

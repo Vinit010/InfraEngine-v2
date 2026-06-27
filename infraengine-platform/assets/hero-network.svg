@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#D97757" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#D97757" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="400" fill="none"/>
+  <circle cx="300" cy="200" r="180" fill="url(#glow)"/>
+
+  <!-- network nodes -->
+  <g stroke="#2A2E2C" stroke-width="1.5">
+    <line x1="120" y1="100" x2="300" y2="200"/>
+    <line x1="480" y1="110" x2="300" y2="200"/>
+    <line x1="160" y1="320" x2="300" y2="200"/>
+    <line x1="460" y1="310" x2="300" y2="200"/>
+    <line x1="300" y1="200" x2="300" y2="60"/>
+    <line x1="120" y1="100" x2="160" y2="320"/>
+    <line x1="480" y1="110" x2="460" y2="310"/>
+  </g>
+
+  <circle cx="300" cy="200" r="22" fill="#0E1110" stroke="#D97757" stroke-width="2"/>
+  <circle cx="300" cy="200" r="7" fill="#D97757"/>
+
+  <circle cx="120" cy="100" r="9" fill="#131715" stroke="#5FA8A0" stroke-width="2"/>
+  <circle cx="480" cy="110" r="9" fill="#131715" stroke="#5FA8A0" stroke-width="2"/>
+  <circle cx="160" cy="320" r="9" fill="#131715" stroke="#D97757" stroke-width="2"/>
+  <circle cx="460" cy="310" r="9" fill="#131715" stroke="#5FA8A0" stroke-width="2"/>
+  <circle cx="300" cy="60" r="9" fill="#131715" stroke="#D97757" stroke-width="2"/>
+
+  <!-- small data labels -->
+  <text x="95" y="85" font-family="JetBrains Mono, monospace" font-size="10" fill="#9CA39E">cost</text>
+  <text x="455" y="98" font-family="JetBrains Mono, monospace" font-size="10" fill="#9CA39E">code</text>
+  <text x="135" y="340" font-family="JetBrains Mono, monospace" font-size="10" fill="#9CA39E">infra</text>
+  <text x="435" y="328" font-family="JetBrains Mono, monospace" font-size="10" fill="#9CA39E">ci/cd</text>
+</svg>

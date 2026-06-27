@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply as an Expert — InfraEngine</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / Apply as an Expert</div>
+    <h1>Bring your expertise to the queue.</h1>
+    <p>Applications are reviewed by InfraEngine admin before approval. Once approved, you can submit proposals on any open query in your category.</p>
+  </div>
+</div>
+
+<section style="border-bottom:none;">
+  <div class="wrap">
+    <form class="form-card" id="expert-form">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="e-name">Full name</label>
+          <input type="text" id="e-name" placeholder="Jane Smith" required>
+        </div>
+        <div class="form-group">
+          <label for="e-title">Professional title</label>
+          <input type="text" id="e-title" placeholder="e.g. Senior Cloud Cost Architect" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="e-categories">Primary category</label>
+        <select id="e-categories" required>
+          <option value="">Select a category</option>
+          <option value="cloud_cost">Cloud Cost</option>
+          <option value="code_perf">Code Performance</option>
+          <option value="cicd">CI/CD Pipelines</option>
+          <option value="database">Database</option>
+          <option value="architecture">Architecture</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="e-years">Years of relevant experience</label>
+        <input type="text" id="e-years" placeholder="e.g. 7">
+      </div>
+
+      <div class="form-group">
+        <label for="e-bio">Bio / track record</label>
+        <textarea id="e-bio" placeholder="What you specialize in, and 1-2 concrete examples of problems you've solved." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="e-skills">Key skills (comma separated)</label>
+        <input type="text" id="e-skills" placeholder="e.g. AWS, Terraform, Kubernetes">
+      </div>
+
+      <div class="form-group">
+        <label for="e-email">Contact email</label>
+        <input type="email" id="e-email" placeholder="you@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="e-portfolio">Portfolio / GitHub / LinkedIn (optional)</label>
+        <input type="text" id="e-portfolio" placeholder="https://...">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Submit application</button>
+
+      <p class="form-note" id="form-note-placeholder"><span>This is a front-end preview — applications aren't saved yet. Once the backend is connected, this goes into the admin review queue, same as the pending experts shown in the admin dashboard.</span></p>
+    </form>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  const PAGE_DEPTH = '../';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const noteEl = document.getElementById('form-note-placeholder');
+    if (noteEl) noteEl.insertAdjacentHTML('afterbegin', ICONS.shield);
+
+    document.getElementById('expert-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thanks! In the live version, this application would be sent to InfraEngine admin for review before approval.');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — InfraEngine</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / Admin Dashboard</div>
+    <h1>Admin dashboard.</h1>
+    <p>Approve expert applications and confirm the right match for each query. This view is for the InfraEngine team only — in the live version it'll sit behind a login.</p>
+  </div>
+</div>
+
+<section style="border-bottom:none;">
+  <div class="wrap">
+
+    <div class="admin-section-head">
+      <h2>Pending expert applications</h2>
+      <span class="admin-count" id="pending-experts-count">0</span>
+    </div>
+    <div id="pending-experts-list"></div>
+
+    <div class="admin-section-head">
+      <h2>Queries awaiting match</h2>
+      <span class="admin-count" id="pending-queries-count">0</span>
+    </div>
+    <div id="pending-queries-list"></div>
+
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  const PAGE_DEPTH = '../';
+
+  function renderPendingExperts() {
+    const pending = getPendingExperts();
+    document.getElementById('pending-experts-count').textContent = pending.length;
+    const listEl = document.getElementById('pending-experts-list');
+
+    if (pending.length === 0) {
+      listEl.innerHTML = `<p style="color:var(--text-dim); padding:20px 0;">No pending applications.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = pending.map(e => `
+      <div class="proposal-card">
+        <div class="pc-top">
+          <span class="pc-avatar">${generateAvatar(e.id, 38)}</span>
+          <span class="pc-name">${e.name} · <span style="color:var(--text-dim); font-weight:400;">${e.title}</span></span>
+          <span class="pc-rate">${e.yearsExperience}y exp</span>
+        </div>
+        <p class="pc-message">${e.bio}</p>
+        <div class="ec-skills" style="margin-bottom:14px;">
+          ${e.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+        </div>
+        <div class="pc-actions">
+          <button class="btn btn-primary btn-sm" onclick="alert('In the live version, this approves ${e.name} and moves them into the public Experts list.')">Approve</button>
+          <button class="btn btn-ghost btn-sm" onclick="alert('In the live version, this rejects the application.')">Reject</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderPendingQueries() {
+    const pending = getQueriesAwaitingAdminAction();
+    document.getElementById('pending-queries-count').textContent = pending.length;
+    const listEl = document.getElementById('pending-queries-list');
+
+    if (pending.length === 0) {
+      listEl.innerHTML = `<p style="color:var(--text-dim); padding:20px 0;">No queries waiting on a match right now.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = pending.map(q => `
+      <div class="query-card" style="align-items:flex-start;">
+        ${categoryBadge(q.category, q.category === 'code_perf' || q.category === 'database' ? '--teal' : '--amber')}
+        <div class="qc-body">
+          <div class="qc-top">
+            <span class="status-pill ${q.status}">${formatStatusLabel(q.status)}</span>
+            <span style="font-family:var(--mono); font-size:12px; color:var(--text-dim);">${CATEGORY_LABELS[q.category]}</span>
+          </div>
+          <h3><a href="query-detail.html?id=${q.id}" style="color:var(--text);">${q.title}</a></h3>
+          <p class="qc-desc">${q.clientName} · ${q.budget} · ${q.timeline}</p>
+
+          <div style="margin-top:14px;">
+            <div style="font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-bottom:8px;">${q.proposals.length} proposal${q.proposals.length === 1 ? '' : 's'} submitted:</div>
+            ${q.proposals.map(p => {
+              const expert = getExpertById(p.expertId);
+              return `
+              <div style="display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line);">
+                <span style="width:28px;height:28px; border-radius:6px; overflow:hidden; display:block;">${generateAvatar(expert.id, 28)}</span>
+                <span style="font-size:13px; flex:1;">${expert.name} <span style="color:var(--text-dim);">— ${p.proposedRate}</span></span>
+                <button class="btn btn-primary btn-sm" onclick="alert('In the live version, this assigns ${expert.name} to this query and notifies the client.')">Assign</button>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderPendingExperts();
+    renderPendingQueries();
+  });
+</script>
+</body>
+</html>

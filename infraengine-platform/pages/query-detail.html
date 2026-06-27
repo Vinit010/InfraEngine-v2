@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Query Detail — InfraEngine</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / <a href="browse-queries.html">Browse Queries</a> / <span id="crumb-title">Query</span></div>
+    <h1 id="query-title">Loading…</h1>
+    <div id="query-status-row" style="margin-top:14px;"></div>
+  </div>
+</div>
+
+<section style="border-bottom:none;">
+  <div class="wrap">
+    <div class="detail-layout">
+      <div class="detail-main">
+        <h2>The problem</h2>
+        <p id="query-description"></p>
+
+        <h2>Proposals (<span id="proposal-count">0</span>)</h2>
+        <div id="proposals-list"></div>
+
+        <div id="apply-section"></div>
+      </div>
+
+      <div class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="sc-label">Client</div>
+          <div class="sc-value" id="sc-client"></div>
+          <div class="sc-label">Category</div>
+          <div class="sc-value" id="sc-category"></div>
+          <div class="sc-label">Budget</div>
+          <div class="sc-value" id="sc-budget"></div>
+          <div class="sc-label">Timeline</div>
+          <div class="sc-value" id="sc-timeline"></div>
+          <div class="sc-label">Posted</div>
+          <div class="sc-value" id="sc-posted"></div>
+        </div>
+        <div class="sidebar-card" id="assigned-card" style="display:none;">
+          <div class="sc-label">Assigned expert</div>
+          <div id="assigned-expert-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  const PAGE_DEPTH = '../';
+
+  function getUrlId() {
+    return new URLSearchParams(window.location.search).get('id');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const id = getUrlId();
+    const q = getQueryById(id) || getAllQueries()[0]; // fallback so page never looks broken
+
+    document.getElementById('query-title').textContent = q.title;
+    document.getElementById('crumb-title').textContent = q.title.slice(0, 30) + (q.title.length > 30 ? '…' : '');
+    document.getElementById('query-description').textContent = q.description;
+    document.getElementById('sc-client').textContent = q.clientName;
+    document.getElementById('sc-category').textContent = CATEGORY_LABELS[q.category];
+    document.getElementById('sc-budget').textContent = q.budget;
+    document.getElementById('sc-timeline').textContent = q.timeline;
+    document.getElementById('sc-posted').textContent = q.postedDate;
+
+    document.getElementById('query-status-row').innerHTML =
+      `<span class="status-pill ${q.status}">${formatStatusLabel(q.status)}</span>`;
+
+    document.getElementById('proposal-count').textContent = q.proposals.length;
+
+    const proposalsList = document.getElementById('proposals-list');
+    if (q.proposals.length === 0) {
+      proposalsList.innerHTML = `<p style="color:var(--text-dim);">No proposals yet — be the first expert to apply.</p>`;
+    } else {
+      proposalsList.innerHTML = q.proposals.map(p => {
+        const expert = getExpertById(p.expertId);
+        return `
+        <div class="proposal-card">
+          <div class="pc-top">
+            <span class="pc-avatar">${generateAvatar(expert.id, 38)}</span>
+            <span class="pc-name">${expert.name} · <span style="color:var(--text-dim); font-weight:400;">${expert.title}</span></span>
+            <span class="pc-rate">${p.proposedRate}</span>
+          </div>
+          <p class="pc-message">${p.message}</p>
+          <div class="pc-actions">
+            <a href="expert-profile.html?id=${expert.id}" class="btn btn-ghost btn-sm">View profile</a>
+            ${q.assignedExpertId === expert.id
+              ? `<span class="status-pill assigned" style="align-self:center;">Assigned to this expert</span>`
+              : `<a href="admin-dashboard.html" class="btn btn-ghost btn-sm">Admin: approve match</a>`}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // Assigned expert sidebar
+    if (q.assignedExpertId) {
+      const expert = getExpertById(q.assignedExpertId);
+      document.getElementById('assigned-card').style.display = 'block';
+      document.getElementById('assigned-expert-content').innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <span style="width:36px;height:36px; border-radius:8px; overflow:hidden; display:block;">${generateAvatar(expert.id, 36)}</span>
+          <div>
+            <div style="font-size:14px; font-weight:600;">${expert.name}</div>
+            <div style="font-size:12px; color:var(--text-dim);">${expert.title}</div>
+          </div>
+        </div>
+        <a href="expert-profile.html?id=${expert.id}" class="btn btn-ghost btn-sm" style="width:100%; text-align:center; display:block;">View full profile</a>
+      `;
+    }
+
+    // Apply-as-expert mini form (front-end only — wire to backend later)
+    document.getElementById('apply-section').innerHTML = `
+      <h2>Apply to this query</h2>
+      <div class="form-card" style="margin-top:16px;">
+        <form id="proposal-form">
+          <div class="form-group">
+            <label for="prop-message">Your approach</label>
+            <textarea id="prop-message" placeholder="Briefly explain how you'd diagnose and fix this..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="prop-rate">Proposed rate</label>
+            <input type="text" id="prop-rate" placeholder="e.g. $2,000 flat, or $90/hr">
+          </div>
+          <button type="submit" class="btn btn-primary">Submit proposal</button>
+          <p class="form-note">${ICONS.shield}<span>This is a front-end preview — proposals aren't saved yet. Once a backend is connected, this will notify our admin team for review.</span></p>
+        </form>
+      </div>
+    `;
+
+    document.getElementById('proposal-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thanks! In the live version, this proposal would be sent to InfraEngine for review against this query.');
+    });
+  });
+</script>
+</body>
+</html>

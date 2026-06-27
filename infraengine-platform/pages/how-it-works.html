@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — InfraEngine</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / How It Works</div>
+    <h1>How a query becomes a fix.</h1>
+    <p>Four steps, with InfraEngine actively involved at the matching stage — not just a directory you scroll through.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="split-feature">
+      <div class="split-text">
+        <h3>1. Client posts a query</h3>
+        <p>You describe the problem: what's wrong, what you've tried, your budget range, and your timeline. The more specific, the faster it gets matched.</p>
+        <ul>
+          <li>${ICONS_PLACEHOLDER}Pick a category — cloud cost, code performance, CI/CD, database, or architecture</li>
+          <li>${ICONS_PLACEHOLDER}Set a budget range and timeline</li>
+          <li>${ICONS_PLACEHOLDER}Query goes to admin review before going live</li>
+        </ul>
+        <a href="submit-query.html" class="btn btn-ghost btn-sm">Post a query →</a>
+      </div>
+      <div class="split-visual illo-frame" style="display:flex; align-items:center; justify-content:center; padding:40px;">
+        <span style="width:90px; height:90px; display:block; color:var(--amber);" id="step1-icon"></span>
+      </div>
+    </div>
+
+    <div class="split-feature reverse">
+      <div class="split-text">
+        <h3>2. Experts apply</h3>
+        <p>Approved experts in that category see the query and submit a proposal — their approach and proposed rate. Multiple experts can apply to the same query.</p>
+        <ul>
+          <li>${ICONS_PLACEHOLDER}Only approved experts can submit proposals</li>
+          <li>${ICONS_PLACEHOLDER}Proposals include approach and rate, not just a bid</li>
+        </ul>
+        <a href="browse-queries.html" class="btn btn-ghost btn-sm">Browse open queries →</a>
+      </div>
+      <div class="split-visual illo-frame" style="display:flex; align-items:center; justify-content:center; padding:40px;">
+        <span style="width:90px; height:90px; display:block; color:var(--teal);" id="step2-icon"></span>
+      </div>
+    </div>
+
+    <div class="split-feature">
+      <div class="split-text">
+        <h3>3. InfraEngine confirms the match</h3>
+        <p>This is the part that's not just a marketplace free-for-all. Our admin team reviews the proposals against the query and approves the expert who's the best fit — so the client isn't left guessing between strangers.</p>
+        <ul>
+          <li>${ICONS_PLACEHOLDER}Admin checks proposal quality, not just price</li>
+          <li>${ICONS_PLACEHOLDER}One expert gets assigned per query</li>
+        </ul>
+        <a href="admin-dashboard.html" class="btn btn-ghost btn-sm">See the admin view →</a>
+      </div>
+      <div class="split-visual illo-frame" style="display:flex; align-items:center; justify-content:center; padding:40px;">
+        <span style="width:90px; height:90px; display:block; color:var(--amber);" id="step3-icon"></span>
+      </div>
+    </div>
+
+    <div class="split-feature reverse">
+      <div class="split-text">
+        <h3>4. Work happens</h3>
+        <p>Client and expert work directly together. InfraEngine stays available if either side needs help, but doesn't sit in the middle of every message.</p>
+        <ul>
+          <li>${ICONS_PLACEHOLDER}Direct communication between client and expert</li>
+          <li>${ICONS_PLACEHOLDER}Query marked completed once the work is done</li>
+        </ul>
+        <a href="experts.html" class="btn btn-ghost btn-sm">Meet the experts →</a>
+      </div>
+      <div class="split-visual illo-frame" style="display:flex; align-items:center; justify-content:center; padding:40px;">
+        <span style="width:90px; height:90px; display:block; color:var(--teal);" id="step4-icon"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="wrap" style="text-align:center;">
+    <h2 style="margin:0 auto 16px;">Ready to start?</h2>
+    <div class="cta-row" style="justify-content:center;">
+      <a href="submit-query.html" class="btn btn-primary">Post a query</a>
+      <a href="become-expert.html" class="btn btn-ghost">Apply as an expert</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  const PAGE_DEPTH = '../';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('step1-icon').innerHTML = ICONS.upload;
+    document.getElementById('step2-icon').innerHTML = ICONS.users;
+    document.getElementById('step3-icon').innerHTML = ICONS.badge_check;
+    document.getElementById('step4-icon').innerHTML = ICONS.shield;
+
+    // Replace check-icon placeholders in list items now that ICONS is loaded
+    document.querySelectorAll('.split-text li').forEach(li => {
+      if (li.innerHTML.includes('${ICONS_PLACEHOLDER}')) {
+        li.innerHTML = li.innerHTML.replace('${ICONS_PLACEHOLDER}', ICONS.badge_check);
+      }
+    });
+  });
+</script>
+</body>
+</html>

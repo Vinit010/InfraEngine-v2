@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Queries — InfraEngine</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / Browse Queries</div>
+    <h1>Open optimization queries.</h1>
+    <p>Real teams, real problems. Filter by category and apply if it's something you've solved before.</p>
+  </div>
+</div>
+
+<section style="border-bottom:none;">
+  <div class="wrap">
+    <div class="filter-row" id="filter-row"></div>
+    <div class="query-list" id="query-list"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  const PAGE_DEPTH = '../';
+  let activeFilter = 'all';
+
+  function getUrlCategory() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('category');
+  }
+
+  function renderFilters() {
+    const cats = [{ key: 'all', label: 'All' }, ...Object.entries(CATEGORY_LABELS).map(([key, label]) => ({ key, label }))];
+    document.getElementById('filter-row').innerHTML = cats.map(c =>
+      `<button class="filter-pill ${c.key === activeFilter ? 'active' : ''}" data-cat="${c.key}">${c.label}</button>`
+    ).join('');
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.cat;
+        renderFilters();
+        renderQueries();
+      });
+    });
+  }
+
+  function renderQueries() {
+    let queries = getAllQueries();
+    if (activeFilter !== 'all') {
+      queries = queries.filter(q => q.category === activeFilter);
+    }
+    const listEl = document.getElementById('query-list');
+    if (queries.length === 0) {
+      listEl.innerHTML = `<p style="color:var(--text-dim); padding:40px 0;">No queries in this category yet.</p>`;
+      return;
+    }
+    listEl.innerHTML = queries.map(q => `
+      <a href="query-detail.html?id=${q.id}" class="query-card">
+        ${categoryBadge(q.category, q.category === 'code_perf' ? '--teal' : '--amber')}
+        <div class="qc-body">
+          <div class="qc-top">
+            <span class="status-pill ${q.status}">${formatStatusLabel(q.status)}</span>
+            <span style="font-family:var(--mono); font-size:12px; color:var(--text-dim);">${CATEGORY_LABELS[q.category]}</span>
+          </div>
+          <h3>${q.title}</h3>
+          <p class="qc-desc">${q.description.slice(0, 140)}...</p>
+          <div class="qc-meta">
+            <span>${ICONS.clock}${q.timeline}</span>
+            <span>${q.budget}</span>
+            <span>${q.clientName}</span>
+          </div>
+        </div>
+        <div class="qc-side">
+          ${q.postedDate}
+          <div class="proposals-count">${q.proposals.length} proposal${q.proposals.length === 1 ? '' : 's'}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const urlCat = getUrlCategory();
+    if (urlCat && CATEGORY_LABELS[urlCat]) activeFilter = urlCat;
+    renderFilters();
+    renderQueries();
+  });
+</script>
+</body>
+</html>
